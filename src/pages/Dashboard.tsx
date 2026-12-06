@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { api, fmt } from '../api';
 import { useT } from '../i18n';
@@ -15,6 +16,8 @@ export default function Dashboard() {
       <div className="grid">
         {stat("Today's sales", `${fmt(d.today_total)} ${t('birr')}`)}
         {stat("Today's profit", `${fmt(d.today_profit)} ${t('birr')}`)}
+        {stat("Today's expenses", `${fmt(d.today_expenses)} ${t('birr')}`)}
+        {stat('Net profit today', `${fmt(d.today_profit - d.today_expenses)} ${t('birr')}`, d.today_profit - d.today_expenses < 0 ? 'warn' : '')}
         {stat('Credit owed to you', `${fmt(d.credit_owed)} ${t('birr')}`, d.credit_owed > 0 ? 'warn' : '')}
         {stat('Low stock items', String(d.low_stock_count), d.low_stock_count > 0 ? 'warn' : '')}
       </div>

@@ -1,6 +1,16 @@
+
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
 const am: Record<string, string> = {
+  Expenses: 'ወጪዎች', 'Stock history': 'የክምችት ታሪክ', Title: 'ርዕስ', Amount: 'መጠን', 'Add expense': 'ወጪ ጨምር', Delete: 'አጥፋ',
+  'Delete this entry?': 'ይህ መዝገብ ይጥፋ?', "Today's expenses": 'የዛሬ ወጪ', 'Net profit today': 'የዛሬ የተጣራ ትርፍ', Change: 'ለውጥ', Reason: 'ምክንያት',
+  By: 'በ', 'Download CSV (Excel)': 'CSV (ለExcel) አውርድ', 'Dark mode': 'ጨለማ ገጽታ', 'Light mode': 'ብርሃን ገጽታ', 'Search customers…': 'ደንበኛ ፈልግ…',
+  'Edit customer': 'ደንበኛ አስተካክል', Sale: 'ሽያጭ', Restock: 'ጭማሪ', 'Cancelled sale': 'የተሰረዘ ሽያጭ', 'Manual edit': 'በእጅ ማስተካከያ', 'Opening stock': 'መጀመሪያ ክምችት',
+  'Search…': 'ፈልግ…', 'No records.': 'መዝገብ የለም።',
+  Account: 'መለያ', 'Change password': 'የይለፍ ቃል ቀይር', 'Current password': 'አሁን ያለው የይለፍ ቃል', 'New password': 'አዲስ የይለፍ ቃል',
+  'Confirm new password': 'አዲሱን የይለፍ ቃል አረጋግጥ', 'Passwords do not match.': 'የይለፍ ቃሎቹ አይመሳሰሉም።', 'Password changed.': 'የይለፍ ቃል ተቀይሯል።',
+  'Reset password': 'የይለፍ ቃል ዳግም አስጀምር', Save: 'አስቀምጥ', 'Add stock': 'ክምችት ጨምር', 'How many units to add?': 'ስንት ዕቃ መጨመር ይፈልጋሉ?',
+  'Cancel sale': 'ሽያጩን ሰርዝ', 'Cancel this sale? Stock will be returned.': 'ይህ ሽያጭ ይሰረዝ? ዕቃው ወደ ክምችት ይመለሳል።', CANCELLED: 'ተሰርዟል', 'Logged in as': 'የገቡት በ',
   Dashboard: 'ዳሽቦርድ', 'New Sale': 'አዲስ ሽያጭ', Products: 'ምርቶች', Sales: 'ሽያጮች', Customers: 'ደንበኞች', Users: 'ተጠቃሚዎች',
   Reports: 'ሪፖርቶች', Logout: 'ውጣ', Login: 'ግባ', Username: 'የተጠቃሚ ስም', Password: 'የይለፍ ቃል',
   'Wrong username or password.': 'የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል።', 'Loading…': 'በመጫን ላይ…', birr: 'ብር',

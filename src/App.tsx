@@ -1,3 +1,4 @@
+
 import type { ReactElement } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth';
@@ -10,6 +11,9 @@ import Sales from './pages/Sales';
 import Customers from './pages/Customers';
 import Users from './pages/Users';
 import Reports from './pages/Reports';
+import Account from './pages/Account';
+import Expenses from './pages/Expenses';
+import StockHistory from './pages/StockHistory';
 
 export default function App() {
   const { authed, isOwner } = useAuth();
@@ -25,6 +29,9 @@ export default function App() {
         <Route path="customers" element={<Customers />} />
         <Route path="users" element={owner(<Users />)} />
         <Route path="reports" element={owner(<Reports />)} />
+        <Route path="account" element={<Account />} />
+        <Route path="expenses" element={owner(<Expenses />)} />
+        <Route path="stock" element={owner(<StockHistory />)} />
       </Route>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
