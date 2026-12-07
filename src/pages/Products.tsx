@@ -1,3 +1,4 @@
+
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, errMsg, fmt, getAll } from '../api';
 import { useAuth } from '../auth';
@@ -28,6 +29,11 @@ export default function Products() {
     setEditId(p.id); window.scrollTo(0, 0);
     setForm({ name: p.name, sku: p.sku, category: p.category, price: p.price, cost: p.cost ?? '0', stock: String(p.stock), low_stock_alert: String(p.low_stock_alert), is_active: p.is_active });
   };
+  const restock = async (p: Product) => {
+    const n = window.prompt(`${p.name}: ${t('How many units to add?')}`);
+    if (!n) return;
+    try { await api.post(`/products/${p.id}/restock/`, { quantity: n }); load(); } catch (x) { setErr(errMsg(x)); }
+  };
   const f = (k: keyof typeof empty, label: string, type = 'text') => (
     <label>{t(label)}<input type={type} value={String(form[k])} required={k === 'name' || k === 'price'}
       onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></label>
@@ -53,7 +59,7 @@ export default function Products() {
             <tr key={p.id} className={p.is_active ? '' : 'off'}>
               <td>{p.name}<small> {p.sku}</small></td><td>{p.category}</td><td>{fmt(p.price)}</td>
               <td className={p.is_low ? 'warn' : ''}>{p.stock}</td>
-              <td>{isOwner && <button className="link" onClick={() => edit(p)}>{t('Edit')}</button>}</td></tr>))}
+              <td>{isOwner && <><button className="link" onClick={() => edit(p)}>{t('Edit')}</button>{' '}<button className="link" onClick={() => restock(p)}>{t('Add stock')}</button></>}</td></tr>))}
         </tbody></table></div>
       </div>
     </>

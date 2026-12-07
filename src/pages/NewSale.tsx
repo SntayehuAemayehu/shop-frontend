@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from 'react';
-import { api, errMsg, fmt, getAll, SHOP } from '../api';
+import { api, errMsg, fmt, getAll } from '../api';
+import Receipt from '../components/Receipt';
 import Scanner, { canScan } from '../components/Scanner';
 import { useT } from '../i18n';
 import type { Customer, Product, Sale } from '../types';
@@ -39,14 +41,7 @@ export default function NewSale() {
     } catch (x) { setErr(errMsg(x)); }
   };
 
-  if (receipt) return (
-    <div className="card receipt">
-      <h3>{SHOP}</h3><small>{t('Receipt')} #{receipt.id} · {new Date(receipt.created).toLocaleString()}</small>
-      <table><tbody>{receipt.items.map((i) => <tr key={i.id}><td>{i.product_name} × {i.quantity}</td><td>{fmt(Number(i.price) * i.quantity)}</td></tr>)}</tbody></table>
-      <p><b>{t('Total')}: {fmt(receipt.total)} {t('birr')}</b><br />{t('Paid')}: {fmt(receipt.paid)} · {t('Balance')}: {fmt(receipt.balance)}</p>
-      <p className="no-print"><button onClick={() => window.print()}>{t('Print')}</button>{' '}<button className="ghost" onClick={() => setReceipt(null)}>{t('New Sale')}</button></p>
-    </div>
-  );
+  if (receipt) return <Receipt sale={receipt} onClose={() => setReceipt(null)} closeLabel="New Sale" />;
   return (
     <div className="split">
       <div>
